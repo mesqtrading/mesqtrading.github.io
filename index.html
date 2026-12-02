@@ -8,234 +8,301 @@
 <meta name="description" content="Plantillas de Google Sheets para tu journal, tu backtesting y tus cuentas de fondeo, y sesiones 1 a 1 para dejarlas funcionando.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: papel crema con grano (direcciones A y C del estudio de Rachel, Tendencias 2027). Un solo acento fuerte: naranja energía, solo en lo que se toca. El petróleo de la marca queda en la tinta, en el journal de ejemplo y en el pie. Look claro, a propósito. */
+/* v3 editorial (Rachel, 2-dic-2026). Inspiración de estilo: portafolio editorial oscuro con foto a sangre,
+   etiquetas espaciadas, líneas verticales finas y secciones que alternan claro y oscuro. Marca MESQ: petróleo, papel, naranja. */
 :root{
- --papel:#F8F2E4; --papel-2:#F2ECDD; --blanco:#FFFDF7; --tinta:#082A30; --suave:#4F6668; --linea:#E3D8C2;
- --acento:#FF6A3D; --acento-txt:#B4421F; --barro:#B9806B; --petroleo:#082A30; --petroleo-2:#0B2529; --sobre:#F2ECDD; --sobre-suave:#9DB4B3; --sobre-linea:#173B40;
- --bien:#1FD18A; --mal:#FF8577;
+ --noche:#061A1E; --noche-2:#0A2328; --petroleo:#082A30; --papel:#F8F2E4; --papel-2:#F1EADA; --blanco:#FFFDF7;
+ --tinta:#082A30; --suave:#4F6668; --linea:#E1D6BF; --linea-osc:#17383E; --sobre:#F2ECDD; --sobre-suave:#9DB4B3;
+ --acento:#FF6A3D; --acento-txt:#B4421F; --turquesa:#19C7C0; --amarillo:#FFE9A8; --bien:#1FD18A; --mal:#FF8577;
  --f-tit:"Instrument Serif","Iowan Old Style",Georgia,serif;
  --f-txt:"DM Sans","Segoe UI",system-ui,sans-serif;
  --f-num:"DM Mono",ui-monospace,"Cascadia Mono",monospace;
- --grano:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.03 0 0 0 0 0.16 0 0 0 0 0.19 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
  color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{background:var(--papel) var(--grano);color:var(--tinta);font:400 16px/1.6 var(--f-txt)}
-a{color:var(--tinta);text-decoration-color:var(--acento);text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.rev{opacity:1!important;transform:none!important}}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.6 var(--f-txt);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--acento)}
 :focus-visible{outline:2px solid var(--acento);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{text-wrap:balance;margin:0;line-height:1.05;font-weight:400}
-h1,h2{font-family:var(--f-tit);letter-spacing:-.01em}
-h2{font-size:clamp(34px,5vw,52px)}
-h2 em,h1 em{font-style:italic;color:var(--acento-txt)}
-h3{font:700 19px/1.25 var(--f-txt)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));position:relative}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.02;text-wrap:balance}
+h1,h2{font-family:var(--f-tit);letter-spacing:-.015em}
+h2{font-size:clamp(40px,6vw,76px)}
+h1 em,h2 em{font-style:italic;color:var(--acento)}
+.claro h2 em{color:var(--acento-txt)}
 p{margin:0}
-.eyebrow{font:500 12px var(--f-num);letter-spacing:.14em;text-transform:uppercase;color:var(--acento-txt)}
-.lead{color:var(--suave);max-width:62ch;font-size:17px}
-.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font:500 12px var(--f-num);letter-spacing:.32em;text-transform:uppercase;color:var(--sobre-suave)}
+.claro .eyebrow{color:var(--acento-txt)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+.lead{font-size:18px;font-weight:300;max-width:60ch;color:var(--sobre-suave)}
+.claro .lead{color:var(--suave)}
 
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--papel)}
-.previa{background:var(--tinta);color:var(--sobre);font-size:14px}
-.previa .wrap{padding-block:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--papel) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
-header.top .wrap{display:flex;align-items:center;gap:20px;padding-block:10px}
-header.top img{height:42px;width:auto;display:block}
-nav.menu{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto}
-nav.menu a{color:var(--tinta);text-decoration:none;font-size:15px}
-nav.menu a:hover{color:var(--acento-txt)}
-@media (max-width:760px){nav.menu{display:none}}
+/* líneas verticales finas, como en la referencia */
+.lineas{position:relative;isolation:isolate}
+.lineas::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/6 - 1px),var(--lc) calc(100%/6 - 1px),var(--lc) calc(100%/6));
+ --lc:#0000000a}
+.oscuro.lineas::before{--lc:#ffffff0b}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 22px;font:700 15px var(--f-txt);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .15s,background .15s,border-color .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn-p{background:var(--acento);color:var(--tinta)}
+.oscuro{background:var(--noche);color:var(--sobre)}
+.claro{background:var(--papel);color:var(--tinta)}
+section.banda{padding-block:clamp(72px,11vw,140px)}
+.cab{display:grid;gap:18px;margin-bottom:clamp(36px,6vw,64px);max-width:820px}
+.cab.centro{margin-inline:auto;text-align:center;justify-items:center}
+
+/* aparecer al bajar */
+.rev{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rev.ok{opacity:1;transform:none}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:14px 26px;font:500 15px var(--f-txt);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s,background .2s,border-color .2s,color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:var(--acento);color:var(--noche)}
 .btn-p:hover{background:#FF7C54}
-.btn-s{background:transparent;color:var(--tinta);border-color:var(--tinta)}
-.btn-s:hover{border-color:var(--acento);color:var(--acento-txt)}
+.btn-c{background:var(--blanco);color:var(--noche)}
+.btn-s{background:transparent;color:inherit;border-color:currentColor}
+.btn-s:hover{border-color:var(--acento);color:var(--acento)}
+.btn .fl{transition:transform .2s}.btn:hover .fl{transform:translateX(3px)}
 
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding-block:64px 72px}
-.hero h1{font-size:clamp(44px,7vw,84px)}
-.hero .acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hero .txt{display:grid;gap:18px;min-width:0}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:36px;padding-block:40px 48px}}
-.amano{font:italic 20px var(--f-tit);color:var(--barro)}
+/* cabecera */
+header.top{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent;padding-top:env(safe-area-inset-top,0px)}
+header.top .wrap{display:flex;align-items:center;gap:20px;padding-block:14px}
+header.top .logo{height:44px;width:auto}
+header.top .logo.osc{display:none}
+nav.menu{display:flex;gap:28px;margin-left:auto}
+nav.menu a{text-decoration:none;font:500 13px var(--f-num);letter-spacing:.16em;text-transform:uppercase;color:var(--sobre)}
+nav.menu a:hover{color:var(--acento)}
+header.top .btn{padding:10px 18px;font-size:14px}
+header.top.solido{background:color-mix(in srgb,var(--papel) 92%,transparent);backdrop-filter:blur(10px);border-bottom-color:var(--linea)}
+header.top.solido .logo.cla{display:none}header.top.solido .logo.osc{display:block}
+header.top.solido nav.menu a{color:var(--tinta)}
+@media (max-width:860px){nav.menu{display:none}header.top .btn{margin-left:auto}}
 
-/* journal de ejemplo: la hoja oscura de la marca sobre el papel */
-.hoja{background:var(--petroleo);color:var(--sobre);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -30px #082a3080;min-width:0;transform:rotate(-1deg)}
-@media (max-width:860px){.hoja{transform:none}}
-.hoja-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--sobre-linea);font-size:13px}
-.hoja-h b{font:700 15px var(--f-txt)}
-.tag{font:500 11px var(--f-num);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--acento);color:var(--acento);border-radius:999px;padding:2px 8px;white-space:nowrap}
-.tabla{overflow-x:auto}
-.tabla table{width:100%;border-collapse:collapse;font-size:13px;color:inherit}
-.tabla th{font:500 11px var(--f-num);letter-spacing:.08em;text-transform:uppercase;color:var(--sobre-suave);text-align:left;padding:8px 16px;border-bottom:1px solid var(--sobre-linea)}
-.tabla td{padding:8px 16px;border-bottom:1px solid #ffffff0d;font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:nowrap}
-.tabla .r{text-align:right}
-.pos{color:var(--bien)}.neg{color:var(--mal)}
-.hoja-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--sobre-linea)}
-.hoja-f div{background:var(--petroleo);padding:12px 16px}
-.hoja-f small{display:block;color:var(--sobre-suave);font-size:12px}
-.hoja-f strong{font:500 20px var(--f-num)}
-.colchon{padding:12px 16px 16px;display:grid;gap:6px;font-size:12px;color:var(--sobre-suave)}
-.barra{height:8px;border-radius:99px;background:#ffffff14;overflow:hidden}
-.barra i{display:block;height:100%;width:62%;background:var(--acento);border-radius:99px}
+/* portada a sangre */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;color:var(--sobre);overflow:hidden;background:var(--noche)}
+.hero .foto{position:absolute;inset:0;background:url("img/portada.jpg") center 30%/cover no-repeat;transform:scale(1.06);animation:acercar 14s ease-out forwards;filter:saturate(.75) contrast(1.05)}
+@keyframes acercar{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:
+ radial-gradient(ellipse 60% 45% at 18% 30%,#ff6a3d38,transparent 70%),
+ linear-gradient(180deg,#061a1e8c 0%,#061a1e66 35%,#061a1ee6 78%,var(--noche) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-block:140px clamp(48px,8vw,96px);display:grid;gap:26px}
+.hero h1{font-size:clamp(52px,9.2vw,138px);max-width:12ch}
+.hero .lead{color:#D5E0DF;max-width:52ch}
+.hero .acciones{display:flex;gap:12px;flex-wrap:wrap}
+.hero .datos{display:flex;gap:clamp(20px,5vw,64px);flex-wrap:wrap;margin-top:22px;padding-top:26px;border-top:1px solid #ffffff22}
+.hero .datos div{display:grid;gap:2px}
+.hero .datos strong{font:400 clamp(30px,4vw,44px)/1 var(--f-tit)}
+.hero .datos span{font:500 11px var(--f-num);letter-spacing:.2em;text-transform:uppercase;color:var(--sobre-suave)}
+.baja{position:absolute;right:max(16px,4vw);bottom:clamp(48px,8vw,96px);z-index:1;font:500 11px var(--f-num);letter-spacing:.3em;text-transform:uppercase;color:var(--sobre-suave);writing-mode:vertical-rl;display:flex;align-items:center;gap:14px}
+.baja::after{content:"";width:1px;height:70px;background:linear-gradient(var(--sobre-suave),transparent)}
+@media (max-width:700px){.baja{display:none}}
 
-section.banda{padding-block:80px;border-top:1px solid var(--linea)}
-section.banda.alt{background:var(--papel-2) var(--grano)}
-.cab{display:grid;gap:12px;margin-bottom:36px}
+/* cinta que corre */
+.cinta-corre{background:var(--acento);color:var(--noche);overflow:hidden;white-space:nowrap;border-block:1px solid #0000001a}
+.cinta-corre div{display:inline-flex;gap:48px;padding-block:14px;animation:correr 32s linear infinite;font:400 26px var(--f-tit)}
+.cinta-corre span::after{content:"✦";margin-left:48px;font-size:16px;vertical-align:middle}
+@keyframes correr{to{transform:translateX(-50%)}}
 
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media (max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:820px){.grid3{grid-template-columns:1fr}}
-@media (max-width:560px){.grid4{grid-template-columns:1fr}}
-
-.prod{display:flex;flex-direction:column;gap:14px;padding:22px;border:1px solid var(--linea);border-radius:16px;background:var(--blanco);min-width:0}
-.prod .tipo{font:500 11px var(--f-num);letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
-.prod h3{font:400 28px/1.05 var(--f-tit)}
-.prod ul{margin:0;padding-left:18px;color:var(--suave);font-size:14px;display:grid;gap:4px}
-.precio{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:12px;border-top:1px dashed var(--linea)}
-.precio strong{font:500 28px var(--f-num);color:var(--tinta)}
-.precio span{font:400 13px var(--f-num);color:var(--suave)}
+/* tarjetas de plantillas con ilustración */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+@media (max-width:1040px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.grid3{grid-template-columns:1fr}}
+@media (max-width:580px){.grid4{grid-template-columns:1fr}}
+.prod{display:flex;flex-direction:column;gap:14px;padding:16px 16px 22px;border:1px solid var(--linea);border-radius:22px;background:var(--blanco);min-width:0;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.prod:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px #082a3059}
+.prod .tipo{font:500 11px var(--f-num);letter-spacing:.22em;text-transform:uppercase;color:var(--suave);padding-inline:6px}
+.prod h3{font:400 32px/1.02 var(--f-tit);padding-inline:6px}
+.prod ul{margin:0;padding:0 6px 0 24px;color:var(--suave);font-size:14px;display:grid;gap:5px}
+.precio{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding:14px 6px 0;border-top:1px solid var(--linea)}
+.precio strong{font:500 28px var(--f-num)}
+.precio small{font:400 13px var(--f-num);color:var(--suave)}
 .prod .btn{width:100%}
-.prod.dest{background:var(--petroleo);color:var(--sobre);border-color:var(--petroleo)}
-.prod.dest .tipo,.prod.dest ul,.prod.dest .precio span{color:var(--sobre-suave)}
-.prod.dest .precio{border-top-color:var(--sobre-linea)}
-.prod.dest .precio strong{color:var(--sobre)}
-.cinta{align-self:flex-start;font:700 12px var(--f-txt);background:var(--acento);color:var(--tinta);border-radius:999px;padding:3px 10px}
-.ahorro{font:italic 18px var(--f-tit);color:var(--barro)}
-.prod.dest .ahorro{color:#E7A3AA}
-.nota{margin-top:20px;color:var(--suave);font-size:14px}
+.ilus{aspect-ratio:4/3;border-radius:14px;background:var(--noche);position:relative;overflow:hidden;color:var(--sobre)}
+.ilus::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 0%,#19c7c026,transparent 70%)}
+.ilus .et{position:absolute;left:14px;top:12px;font:500 10px var(--f-num);letter-spacing:.2em;color:var(--sobre-suave)}
+.ilus .big{position:absolute;left:14px;top:32px;font:500 clamp(28px,3vw,36px) var(--f-num);color:var(--bien)}
+.ilus svg{position:absolute;inset:auto 0 0 0;width:100%;height:62%}
+.ilus .cal{position:absolute;inset:auto 14px 14px 14px;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.ilus .cal i{aspect-ratio:1;border-radius:4px;background:#ffffff14}
+.ilus .cal i.v{background:#1E8E5A}.ilus .cal i.r{background:#C2414F}
+.ilus .chip{position:absolute;right:12px;top:12px;font:500 11px var(--f-num);background:var(--amarillo);color:var(--noche);border-radius:999px;padding:3px 9px}
+.ilus .cuentas{position:absolute;left:14px;right:14px;top:58px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ilus .cuentas b{font:500 11px var(--f-num);background:#ffffff12;border-radius:8px;padding:8px 4px;text-align:center;color:var(--sobre-suave)}
+.ilus .idea{position:absolute;left:14px;right:14px;bottom:14px;font:500 13px var(--f-txt);background:var(--acento);color:var(--noche);border-radius:10px;padding:9px 12px;text-align:center}
+.ilus.bt svg{bottom:40px;height:48%}
+.ilus .muestra{position:absolute;left:14px;right:14px;bottom:14px;font:500 11px var(--f-num);color:var(--amarillo)}
+.ilus .muestra i{display:block;height:6px;border-radius:9px;background:#ffffff1a;margin-top:6px;overflow:hidden}
+.ilus .muestra i::after{content:"";display:block;height:100%;width:47%;background:var(--amarillo);border-radius:9px}
+.ilus .barras{position:absolute;left:14px;right:14px;bottom:14px;top:66px;display:flex;align-items:flex-end;gap:8px}
+.ilus .barras i{flex:1;border-radius:6px 6px 2px 2px;background:var(--turquesa)}
+.ilus .barras i.q{background:#ffffff22;position:relative}
+.ilus .barras i.q::after{content:"✕";position:absolute;inset:auto 0 6px;text-align:center;color:var(--mal);font-size:13px}
 
-.sies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
-@media (max-width:700px){.sies{grid-template-columns:1fr}}
-.sies div{border:1px solid var(--linea);border-radius:14px;padding:18px 20px;background:var(--blanco)}
-.sies b{display:block;font:400 24px var(--f-tit);margin-bottom:6px}
-.sies ul{margin:0;padding-left:18px;color:var(--suave);font-size:14px;display:grid;gap:4px}
-.sies .no b{color:var(--acento-txt)}
-.sies .no{border-color:var(--acento-txt);border-width:2px}
-.sies .no li{color:var(--tinta);font-weight:500}
-.sies .no strong,.faq strong,.legal strong{color:var(--acento-txt);font-weight:800;letter-spacing:.02em}
+/* paquetes, en oscuro */
+.oscuro .prod{background:var(--noche-2);border-color:var(--linea-osc);color:var(--sobre)}
+.oscuro .prod ul,.oscuro .prod .tipo,.oscuro .precio small{color:var(--sobre-suave)}
+.oscuro .precio{border-top-color:var(--linea-osc)}
+.oscuro .prod.dest{background:var(--papel);color:var(--tinta);border-color:var(--papel);transform:translateY(-14px)}
+.oscuro .prod.dest:hover{transform:translateY(-20px)}
+.oscuro .prod.dest ul,.oscuro .prod.dest .precio small{color:var(--suave)}
+.oscuro .prod.dest .precio{border-top-color:var(--linea)}
+@media (max-width:860px){.oscuro .prod.dest{transform:none}.oscuro .prod.dest:hover{transform:translateY(-6px)}}
+.oscuro .prod{padding:26px}
+.oscuro .prod h3{font-size:34px;padding:0}
+.oscuro .prod ul{padding-left:18px}
+.oscuro .prod .tipo{padding:0}
+.oscuro .precio{padding-inline:0}
+.oscuro .precio strong{font-size:40px}
+.cinta{align-self:flex-start;font:500 11px var(--f-num);letter-spacing:.18em;text-transform:uppercase;background:var(--acento);color:var(--noche);border-radius:999px;padding:5px 12px}
+.ahorro{font:italic 20px var(--f-tit);color:var(--amarillo)}
+.prod.dest .ahorro{color:var(--acento-txt)}
+.claro .ahorro{color:#B9806B}
+.nota{margin-top:28px;font-size:14px;color:var(--sobre-suave)}
+.claro .nota{color:var(--suave)}
 
-.pasos{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:p}
-@media (max-width:820px){.pasos{grid-template-columns:1fr}}
-.pasos li{counter-increment:p;border-top:2px solid var(--tinta);padding-top:16px;display:grid;gap:6px}
-.pasos li::before{content:"Paso " counter(p);font:500 12px var(--f-num);letter-spacing:.12em;text-transform:uppercase;color:var(--acento-txt)}
-.pasos h3{font:400 28px var(--f-tit)}
-.pasos p{color:var(--suave);font-size:15px}
+/* sesiones */
+.sies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+@media (max-width:760px){.sies{grid-template-columns:1fr}}
+.sies>div{border:1px solid var(--linea);border-radius:22px;padding:26px 28px;background:var(--blanco)}
+.sies b{display:block;font:400 30px var(--f-tit);margin-bottom:10px}
+.sies ul{margin:0;padding-left:18px;color:var(--suave);font-size:15px;display:grid;gap:6px}
+.sies .no{background:var(--noche);color:var(--sobre);border-color:var(--noche)}
+.sies .no b{color:var(--acento)}
+.sies .no li{color:var(--sobre);font-weight:500}
+.sies .no strong,.faq strong,.legal strong{color:var(--acento);font-weight:800;letter-spacing:.02em}
+.faq strong,.legal strong{color:var(--acento-txt)}
 
-.metodos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
-@media (max-width:820px){.metodos{grid-template-columns:1fr}}
-.metodo{border:1px solid var(--linea);border-radius:14px;padding:18px 20px;display:grid;gap:8px;align-content:start;min-width:0;background:var(--blanco)}
+/* cómo comprar */
+.pasos{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:p;border-top:1px solid var(--linea-osc)}
+@media (max-width:860px){.pasos{grid-template-columns:1fr}}
+.pasos li{counter-increment:p;padding:30px 28px 30px 0;display:grid;gap:10px;border-bottom:1px solid var(--linea-osc)}
+@media (min-width:861px){.pasos li+li{padding-left:28px;border-left:1px solid var(--linea-osc)}}
+.pasos li::before{content:"0" counter(p);font:400 64px/1 var(--f-tit);color:var(--acento)}
+.pasos h3{font:400 30px var(--f-tit)}
+.pasos p{color:var(--sobre-suave);font-size:15px}
+.metodos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+@media (max-width:860px){.metodos{grid-template-columns:1fr}}
+.metodo{border:1px solid var(--linea-osc);border-radius:20px;padding:22px;display:grid;gap:10px;align-content:start;min-width:0;background:var(--noche-2)}
 .metodo h3{font:700 17px var(--f-txt)}
-.metodo small{color:var(--suave)}
-.dato{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:400 13px var(--f-num);background:var(--papel);border-radius:10px;padding:8px 10px;overflow-wrap:anywhere}
-.dato b{font-weight:500;color:var(--tinta)}
-.copiar{margin-left:auto;background:none;border:1px solid var(--tinta);color:var(--tinta);border-radius:8px;padding:3px 9px;font:500 12px var(--f-txt);cursor:pointer}
-.pend{color:var(--acento-txt);font-style:italic}
+.metodo small{color:var(--sobre-suave)}
+.dato{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:400 13px var(--f-num);background:#ffffff0d;border-radius:12px;padding:9px 12px;overflow-wrap:anywhere}
+.dato b{font-weight:500}
+.copiar{margin-left:auto;background:none;border:1px solid currentColor;color:inherit;border-radius:999px;padding:3px 11px;font:500 12px var(--f-txt);cursor:pointer}
+.pend{color:var(--acento);font-style:italic}
 
-.sobre .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
-@media (max-width:820px){.sobre .wrap{grid-template-columns:1fr}}
-.sobre p{font-size:17px}
-.sobre p+p{margin-top:12px}
+/* quién está detrás */
+.sobre .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,6vw,80px);align-items:center}
+@media (max-width:860px){.sobre .wrap{grid-template-columns:1fr}}
+.retrato{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:var(--noche)}
+.retrato img{width:100%;height:100%;object-fit:cover;object-position:62% 40%;filter:saturate(.9)}
+.retrato figcaption{position:absolute;left:16px;bottom:16px;font:500 11px var(--f-num);letter-spacing:.2em;text-transform:uppercase;background:#061a1ecc;color:var(--sobre);padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.sobre .texto{display:grid;gap:18px}
+.sobre .texto p{font-size:18px;font-weight:300;color:var(--suave)}
+.firma{font:italic 30px var(--f-tit);color:var(--acento-txt)}
 
-.faq{display:grid;gap:10px;max-width:820px}
-.faq details{border:1px solid var(--linea);border-radius:12px;padding:14px 18px;background:var(--blanco)}
-.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
-.faq summary::after{content:"+";color:var(--acento-txt);font-family:var(--f-num)}
-.faq details[open] summary::after{content:"−"}
-.faq details p{margin-top:10px;color:var(--suave)}
+/* preguntas */
+.faq{display:grid;max-width:880px;margin-inline:auto;border-top:1px solid var(--linea)}
+.faq details{border-bottom:1px solid var(--linea);padding:22px 4px}
+.faq summary{cursor:pointer;font:400 clamp(22px,2.4vw,28px)/1.2 var(--f-tit);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--acento-txt);font:400 26px var(--f-num);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:12px;color:var(--suave);max-width:70ch}
 
-footer{background:var(--petroleo);color:var(--sobre-suave);padding-block:44px;font-size:14px}
-footer .wrap{display:grid;gap:14px}
+/* cierre con foto */
+.cierre{position:relative;overflow:hidden;color:var(--sobre);text-align:center}
+.cierre .foto{position:absolute;inset:0;background:url("img/cierre.jpg") center 40%/cover no-repeat;filter:saturate(.6)}
+.cierre::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#061a1ed9,#061a1ef2)}
+.cierre .wrap{position:relative;z-index:1;display:grid;justify-items:center;gap:24px;padding-block:clamp(96px,14vw,180px)}
+.cierre h2{font-size:clamp(46px,8vw,110px);max-width:14ch}
+
+footer{background:var(--noche);color:var(--sobre-suave);padding-block:52px;font-size:14px;border-top:1px solid var(--linea-osc)}
+footer .wrap{display:grid;gap:18px}
 footer a{color:var(--sobre)}
-footer .links{display:flex;gap:18px;flex-wrap:wrap}
-.aviso{border:1px solid var(--sobre-linea);border-radius:12px;padding:14px 16px;color:var(--sobre)}
+footer .links{display:flex;gap:22px;flex-wrap:wrap}
+.aviso{border:1px solid var(--linea-osc);border-radius:16px;padding:16px 18px;color:var(--sobre)}
 
-dialog{border:1px solid var(--linea);border-radius:18px;background:var(--blanco);color:var(--tinta);padding:0;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
-dialog::backdrop{background:#082a30b3}
-.dlg{padding:22px;display:grid;gap:14px;overflow:auto}
+dialog{border:1px solid var(--linea);border-radius:22px;background:var(--blanco);color:var(--tinta);padding:0;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
+dialog::backdrop{background:#061a1ecc;backdrop-filter:blur(4px)}
+.dlg{padding:24px;display:grid;gap:14px;overflow:auto}
 .dlg-h{display:flex;justify-content:space-between;align-items:start;gap:12px}
-.dlg-h h3{font:400 30px/1.05 var(--f-tit)}
-.dlg .metodo{background:var(--papel)}
-.cerrar{background:none;border:1px solid var(--tinta);color:var(--tinta);border-radius:999px;padding:6px 12px;cursor:pointer;font:500 13px var(--f-txt)}
+.dlg-h h3{font:400 32px/1.05 var(--f-tit)}
+.dlg .eyebrow{color:var(--acento-txt)}
+.dlg .metodo{background:var(--papel);border-color:var(--linea);color:var(--tinta)}
+.dlg .dato{background:var(--blanco)}
+.cerrar{background:none;border:1px solid var(--tinta);color:var(--tinta);border-radius:999px;padding:6px 14px;cursor:pointer;font:500 13px var(--f-txt)}
 .monto{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline}
-.monto strong{font:500 28px var(--f-num)}
+.monto strong{font:500 30px var(--f-num)}
 .monto span{color:var(--suave);font:400 14px var(--f-num)}
 .legal{width:min(760px,calc(100vw - 32px))}
 .legal .dlg{font-size:15px}
 .legal h4{font:700 16px var(--f-txt);margin:8px 0 0}
 .legal p,.legal li{color:var(--suave)}
 .legal ul{margin:0;padding-left:20px;display:grid;gap:4px}
-.borrador{background:var(--acento);color:var(--tinta);border-radius:10px;padding:8px 12px;font-size:14px}
 </style>
 </head>
 <body>
 
 
-<header class="top"><div class="wrap">
- <a href="#inicio" aria-label="MESQ Trading, inicio"><img src="logo-claro.png" alt="MESQ Trading" width="59" height="42"></a>
+<header class="top" id="top"><div class="wrap">
+ <a href="#inicio" aria-label="MESQ Trading, inicio"><img class="logo cla" src="logo.png" alt="MESQ Trading" width="62" height="44"><img class="logo osc" src="logo-claro.png" alt="" width="62" height="44"></a>
  <nav class="menu" aria-label="Secciones">
-  <a href="#plantillas">Plantillas</a><a href="#paquetes">Paquetes</a><a href="#sesiones">Sesiones</a><a href="#comprar">Cómo comprar</a><a href="#preguntas">Preguntas</a>
+  <a href="#plantillas">Plantillas</a><a href="#paquetes">Paquetes</a><a href="#sesiones">Sesiones</a><a href="#comprar">Comprar</a><a href="#preguntas">Preguntas</a>
  </nav>
+ <a class="btn btn-p" href="#paquetes">Ver paquetes</a>
 </div></header>
 
 <main id="inicio">
-<section class="hero"><div class="wrap">
- <div class="txt">
+<section class="hero lineas oscuro">
+ <div class="foto" role="img" aria-label="Melisa frente al Tower Bridge, de espaldas, tomando una foto"></div>
+ <div class="wrap">
   <span class="eyebrow">Herramientas para operadores de futuros y CFD</span>
-  <h1>Tu proceso de trading, en una hoja que <em>sí vas a usar</em>.</h1>
+  <h1>Tu proceso de trading, <em>medido.</em></h1>
   <p class="lead">Plantillas de Google Sheets para llevar tu journal, tu backtesting y tus cuentas de fondeo. Y, si quieres, una sesión 1 a 1 para dejarlas funcionando con tus cuentas.</p>
-  <p class="amano">Hechas por una operadora de fondeos, para operadores.</p>
-  <div class="acciones"><a class="btn btn-p" href="#paquetes">Ver paquetes</a><a class="btn btn-s" href="#plantillas">Ver plantillas</a></div>
- </div>
- <div class="hoja" aria-label="Ejemplo de journal con datos de ejemplo">
-  <div class="hoja-h"><b>Journal · semana</b><span class="tag">Datos de ejemplo</span></div>
-  <div class="tabla"><table>
-   <thead><tr><th>Día</th><th>Hora</th><th>Dirección</th><th class="r">R</th><th>Regla</th></tr></thead>
-   <tbody>
-    <tr><td>Lun</td><td>9:37</td><td>Long</td><td class="r pos">+1,5</td><td>Sí</td></tr>
-    <tr><td>Mar</td><td>9:06</td><td>Short</td><td class="r neg">−1,0</td><td>Sí</td></tr>
-    <tr><td>Mié</td><td>10:12</td><td>Long</td><td class="r pos">+2,0</td><td>Sí</td></tr>
-    <tr><td>Jue</td><td>9:48</td><td>Short</td><td class="r neg">−1,0</td><td>No</td></tr>
-    <tr><td>Vie</td><td>9:31</td><td>Long</td><td class="r">0,0</td><td>Sí</td></tr>
-   </tbody>
-  </table></div>
-  <div class="hoja-f">
-   <div><small>Semana</small><strong class="pos">+1,5 R</strong></div>
-   <div><small>Regla cumplida</small><strong>4 de 5</strong></div>
-   <div><small>Costo de romperla</small><strong class="neg">−1,0 R</strong></div>
+  <div class="acciones"><a class="btn btn-p" href="#paquetes">Ver paquetes <span class="fl">→</span></a><a class="btn btn-s" href="#plantillas">Ver plantillas</a></div>
+  <div class="datos">
+   <div><strong>4</strong><span>Plantillas</span></div>
+   <div><strong>USD 15</strong><span>Desde</span></div>
+   <div><strong>1 a 1</strong><span>Sesiones por Meet</span></div>
+   <div><strong>Sin tarjeta</strong><span>Bre-B · Nequi · ARQ · Wise</span></div>
   </div>
-  <div class="colchon"><span>Colchón antes del drawdown de la cuenta: 62 %</span><div class="barra"><i></i></div></div>
  </div>
-</div></section>
+ <span class="baja">Baja</span>
+</section>
 
-<section class="banda alt" id="plantillas"><div class="wrap">
- <div class="cab"><span class="eyebrow">Plantillas · Google Sheets</span><h2>Cuatro hojas, cada una con <em>un trabajo</em></h2><p class="lead">Recibes tu propia copia en tu cuenta de Google. Funcionan en el computador y en el celular, sin instalar nada. Cada una trae un video corto de cómo usarla.</p></div>
+<div class="cinta-corre" aria-hidden="true"><div>
+ <span>Journal de futuros</span><span>Journal de CFD</span><span>Backtesting</span><span>Fondeo: pass rate y ROI</span><span>Sesiones 1 a 1</span>
+ <span>Journal de futuros</span><span>Journal de CFD</span><span>Backtesting</span><span>Fondeo: pass rate y ROI</span><span>Sesiones 1 a 1</span>
+</div></div>
+
+<section class="banda claro lineas" id="plantillas"><div class="wrap">
+ <div class="cab rev"><span class="eyebrow">Plantillas · Google Sheets</span><h2>Cuatro hojas, cada una con <em>un trabajo</em></h2><p class="lead">Recibes tu propia copia en tu cuenta de Google. Funcionan en el computador y en el celular, sin instalar nada. Cada una trae un video corto de cómo usarla. Las imágenes usan datos de ejemplo.</p></div>
  <div class="grid4" id="gridPlantillas"></div>
 </div></section>
 
-<section class="banda" id="paquetes"><div class="wrap">
- <div class="cab"><span class="eyebrow">Paquetes</span><h2>Las tres herramientas, <em>solas o con sesión</em></h2><p class="lead">En el paquete van el journal, el backtesting y la de fondeo. Tú escoges si el journal es el de futuros o el de CFD.</p></div>
+<section class="banda oscuro lineas" id="paquetes"><div class="wrap">
+ <div class="cab centro rev"><span class="eyebrow">Paquetes</span><h2>Las tres herramientas, <em>solas o con sesión</em></h2><p class="lead">En el paquete van el journal, el backtesting y la de fondeo. Tú escoges si el journal es el de futuros o el de CFD.</p></div>
  <div class="grid3" id="gridPaquetes"></div>
- <p class="nota">Las sesiones de los paquetes son de 30 minutos por Google Meet. Después de pagar recibes el link para escoger tu hora.</p>
+ <p class="nota" style="text-align:center">Las sesiones de los paquetes son de 30 minutos por Google Meet. Después de pagar recibes el link para escoger tu hora.</p>
 </div></section>
 
-<section class="banda alt" id="sesiones"><div class="wrap">
- <div class="cab"><span class="eyebrow">Sesiones 1 a 1</span><h2>Para revisar tu proceso con alguien que <em>también opera</em></h2><p class="lead">Nos vemos por Google Meet y trabajamos sobre tus hojas: que estén bien configuradas, que tus números digan lo que crees que dicen y que tus cuentas de fondeo estén en orden.</p></div>
+<section class="banda claro lineas" id="sesiones"><div class="wrap">
+ <div class="cab rev"><span class="eyebrow">Sesiones 1 a 1</span><h2>Para revisar tu proceso con alguien que <em>también opera</em></h2><p class="lead">Nos vemos por Google Meet y trabajamos sobre tus hojas: que estén bien configuradas, que tus números digan lo que crees que dicen y que tus cuentas de fondeo estén en orden.</p></div>
  <div class="grid3" id="gridSesiones"></div>
- <div class="sies">
+ <div class="sies rev">
   <div class="si"><b>Qué hacemos en una sesión</b><ul><li>Configurar tus plantillas con tus cuentas y tu forma de operar.</li><li>Revisar tu journal: reglas cumplidas, horarios, rachas y errores repetidos.</li><li>Leer tu backtest: qué tan sólida es la muestra y qué métricas mirar.</li><li>Ordenar tus cuentas de fondeo: costos, reglas, retiros y rotación.</li></ul></div>
   <div class="no"><b>Lo que NO hacemos</b><ul><li><strong>NO</strong> te digo qué ni cuándo operar, y <strong>NO</strong> doy señales.</li><li><strong>NO</strong> recomiendo brókers ni empresas de fondeo.</li><li><strong>NO</strong> manejo tu dinero ni entro a tus cuentas.</li><li><strong>NO</strong> prometo resultados: es revisión de proceso.</li></ul></div>
  </div>
 </div></section>
 
-<section class="banda" id="comprar"><div class="wrap">
- <div class="cab"><span class="eyebrow">Cómo comprar</span><h2>Pagas, me envías el comprobante y <em>recibes tu acceso</em></h2></div>
- <ol class="pasos">
+<section class="banda oscuro lineas" id="comprar"><div class="wrap">
+ <div class="cab rev"><span class="eyebrow">Cómo comprar</span><h2>Pagas, me envías el comprobante y <em>recibes tu acceso</em></h2></div>
+ <ol class="pasos rev">
   <li><h3>Escoge</h3><p>Toca «Comprar» en la plantilla, el paquete o la sesión que quieres. Los precios están en dólares; si pagas desde Colombia, te confirmo el valor en pesos con la TRM del día.</p></li>
   <li><h3>Paga</h3><p>Desde Colombia, por llave Bre-B o Nequi. Desde fuera, por ARQ (USDT o transferencia) o Wise.</p></li>
   <li><h3>Envía el comprobante</h3><p>Por WhatsApp. Confirmo el pago y te envío el link de tu copia. Si compraste sesión, también el link para agendar.</p></li>
@@ -244,17 +311,20 @@ dialog::backdrop{background:#082a30b3}
  <p class="nota">¿Necesitas pagar con tarjeta? Escríbeme por WhatsApp y buscamos la forma.</p>
 </div></section>
 
-<section class="banda alt sobre"><div class="wrap">
- <div class="cab" style="margin:0"><span class="eyebrow">Quién está detrás</span><h2>Hola, soy <em>Melisa</em></h2></div>
- <div>
+<section class="banda claro sobre"><div class="wrap">
+ <figure class="retrato rev" style="margin:0"><img src="img/melisa.jpg" alt="Melisa sonriendo en una terraza con vista a la ciudad" width="1100" height="825"><figcaption>Melisa · MESQ Trading</figcaption></figure>
+ <div class="texto rev">
+  <span class="eyebrow">Quién está detrás</span>
+  <h2>Hola, soy <em>Melisa</em></h2>
   <p>Opero futuros con cuentas de fondeo. Estas hojas son las que uso para llevar mi propio proceso: anotar cada operación, probar una estrategia antes de arriesgar y saber cuánto me ha costado y cuánto me ha dejado cada cuenta.</p>
   <p>Las ordené para que cualquiera las pueda usar desde el primer día. En Instagram comparto el proceso como <b>@mesq_trading</b>.</p>
+  <span class="firma">— Melisa</span>
  </div>
 </div></section>
 
-<section class="banda" id="preguntas"><div class="wrap">
- <div class="cab"><span class="eyebrow">Preguntas</span><h2>Lo que más me preguntan</h2></div>
- <div class="faq">
+<section class="banda claro lineas" id="preguntas" style="background:var(--papel-2)"><div class="wrap">
+ <div class="cab centro rev"><span class="eyebrow">Preguntas</span><h2>Lo que más me <em>preguntan</em></h2></div>
+ <div class="faq rev">
   <details><summary>¿Necesito Excel o algún programa?</summary><p>No. Son hojas de Google Sheets: solo necesitas una cuenta de Google, que es gratis. Funcionan en el computador y en el celular.</p></details>
   <details><summary>¿Cuándo recibo mi plantilla?</summary><p>Cuando confirmo tu pago te envío el link por WhatsApp o correo, en días hábiles. Con ese link haces tu propia copia.</p></details>
   <details><summary>¿Sirven si opero cuentas de fondeo?</summary><p>Sí. El journal y la hoja de fondeo están pensados para llevar varias cuentas, sus costos, sus reglas y sus retiros.</p></details>
@@ -265,6 +335,15 @@ dialog::backdrop{background:#082a30b3}
   <details><summary>¿Y si me arrepiento?</summary><p>Lo explican los <a href="#terminos">términos y condiciones</a>, junto con tu derecho de retracto.</p></details>
  </div>
 </div></section>
+
+<section class="cierre">
+ <div class="foto" role="img" aria-label="Melisa caminando de espaldas en una plaza con una fuente"></div>
+ <div class="wrap">
+  <span class="eyebrow">Empieza hoy</span>
+  <h2>Mide tu proceso. <em>Decide con números.</em></h2>
+  <div class="acciones" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn btn-p" href="#paquetes">Ver paquetes <span class="fl">→</span></a><a class="btn btn-s" href="#plantillas">Ver plantillas</a></div>
+ </div>
+</section>
 </main>
 
 <footer><div class="wrap">
@@ -306,15 +385,14 @@ dialog::backdrop{background:#082a30b3}
 </div></dialog>
 
 <script>
-// Datos de pago: Melisa los completa antes de publicar. Vacío = se muestra «pendiente».
 const PAGO={
- whatsapp:'573182899358', // número con indicativo, solo dígitos
- breb:'@ARQ3182899358',  // llave Bre-B
- nequi:'3182899358',      // número Nequi
- arqLink:'@ARQ3182899358', // usuario ARQ (pagos entre cuentas ARQ)
- arqTRC20:'TAjFi7D4GycwRZMr5B5SrfwAy7ZTK4e3m4',          // dirección USDT red TRC20 (TRON)
- arqPolygon:'0x7B4013FC4a98cDE9B1cEFd8F9182471926455784', // dirección USDT red Polygon
- wise:'https://wise.com/pay/me/melisae50' // link de cobro de Wise
+ whatsapp:'573182899358',
+ breb:'@ARQ3182899358',
+ nequi:'3182899358',
+ arqLink:'@ARQ3182899358',
+ arqTRC20:'TAjFi7D4GycwRZMr5B5SrfwAy7ZTK4e3m4',
+ arqPolygon:'0x7B4013FC4a98cDE9B1cEFd8F9182471926455784',
+ wise:'https://wise.com/pay/me/melisae50'
 };
 const PLANTILLAS=[
  {id:'journal-fut',tipo:'Journal',nombre:'Journal de futuros',usd:15,items:['Panel con tus números, tu mes y tu curva de R','Calendario con cada día en verde o rojo','Checklist, emociones y revisión semanal','Tus cuentas de fondeo con su colchón en barras']},
@@ -332,14 +410,24 @@ const SESIONES=[
  {id:'a150',tipo:'Precio de lanzamiento',nombre:'Acompañamiento mensual',usd:150,items:['4 sesiones en el mes','Revisión de tu journal cada semana','Ajustes a tus plantillas según lo que vayamos viendo']},
  {id:'pers',tipo:'A la medida',nombre:'Personalización',usd:99,desde:true,items:['Adapto una plantilla a tu estrategia o a tus cuentas','Te cotizo según lo que necesites','Escríbeme antes de pagar']}
 ];
+// ilustraciones de cada plantilla (datos de ejemplo, dibujadas con HTML y SVG)
+const CURVA='<svg viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gC" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#19C7C0" stop-opacity=".35"/><stop offset="1" stop-color="#19C7C0" stop-opacity="0"/></linearGradient></defs><path d="M0 80 L25 70 L45 74 L70 55 L95 60 L120 38 L145 44 L170 22 L200 12 L200 90 L0 90Z" fill="url(#gC)"/><path d="M0 80 L25 70 L45 74 L70 55 L95 60 L120 38 L145 44 L170 22 L200 12" fill="none" stroke="#19C7C0" stroke-width="2.5"/></svg>';
+const DOS='<svg viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 78 L30 66 L60 70 L90 48 L120 52 L150 30 L200 20" fill="none" stroke="#19C7C0" stroke-width="2.5"/><path d="M0 78 L30 74 L60 80 L90 70 L120 76 L150 64 L200 66" fill="none" stroke="#FF8577" stroke-width="2.5" stroke-dasharray="5 4"/></svg>';
+const CAL=(()=>{const p='vvrvvrvvrvrvvvrvvrvvv';return '<div class="cal">'+[...p].map(c=>'<i class="'+c+'"></i>').join('')+'</div>'})();
+const ILUS={
+ 'journal-fut':'<div class="ilus"><span class="et">PANEL · MES</span><span class="big">+4,0 R</span><span class="chip">Ejemplo</span>'+CURVA+'</div>',
+ 'journal-cfd':'<div class="ilus"><span class="et">COMISIONES DEL MES</span><span class="chip">$ 125</span><div class="cuentas"><b>Cuenta 1</b><b>Cuenta 2</b><b>Cuenta 3</b></div><span class="idea">= 1 sola idea</span></div>',
+ 'backtesting':'<div class="ilus bt"><span class="et">CURVA POR ESTRATEGIA</span><span class="chip">A vs B</span>'+DOS+'<span class="muestra">Muestra: 14 de 30 pruebas<i></i></span></div>',
+ 'fondeo':'<div class="ilus"><span class="et">PASS RATE REAL</span><span class="big" style="color:var(--amarillo)">60 %</span><span class="chip">Ejemplo</span><div class="barras"><i style="height:70%"></i><i style="height:55%"></i><i class="q" style="height:40%"></i><i style="height:85%"></i><i class="q" style="height:35%"></i></div></div>'
+};
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TODOS={};
 function tarjeta(p,boton){TODOS[p.id]=p;
- return '<article class="prod'+(p.dest?' dest':'')+'">'+(p.dest?'<span class="cinta">Recomendado</span>':'')+(p.tipo?'<span class="tipo">'+esc(p.tipo)+'</span>':'')+'<h3>'+esc(p.nombre)+'</h3><ul>'+p.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>'+
+ return '<article class="prod rev'+(p.dest?' dest':'')+'">'+(ILUS[p.id]||'')+(p.dest?'<span class="cinta">Recomendado</span>':'')+(p.tipo?'<span class="tipo">'+esc(p.tipo)+'</span>':'')+'<h3>'+esc(p.nombre)+'</h3><ul>'+p.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>'+
  (p.ahorro?'<span class="ahorro">'+esc(p.ahorro)+'</span>':'')+
  '<div class="precio"><strong>'+(p.desde?'<small style="font-size:14px">desde </small>':'')+'USD '+p.usd+'</strong></div>'+
- '<button class="btn '+(p.dest?'btn-p':'btn-s')+'" type="button" data-comprar="'+p.id+'">'+boton+'</button></article>'}
+ '<button class="btn '+(p.dest?'btn-p':(p.id[0]==='p'?'btn-c':'btn-s'))+'" type="button" data-comprar="'+p.id+'">'+boton+' <span class="fl">→</span></button></article>'}
 $('#gridPlantillas').innerHTML=PLANTILLAS.map(p=>tarjeta(p,'Comprar')).join('');
 $('#gridPaquetes').innerHTML=PAQUETES.map(p=>tarjeta(p,'Comprar paquete')).join('');
 $('#gridSesiones').innerHTML=SESIONES.map(p=>tarjeta(p,p.desde?'Escribirme':'Reservar')).join('');
@@ -350,7 +438,7 @@ function metodosHTML(){return [
  {t:'Desde fuera · ARQ',s:'Envía solo USDT y revisa la red antes de pagar: un envío por la red equivocada no se puede recuperar.',l:[['Usuario ARQ',PAGO.arqLink],['USDT · red TRC20 (TRON)',PAGO.arqTRC20],['USDT · red Polygon',PAGO.arqPolygon]]},
  {t:'Desde fuera · Wise',s:'Transferencia bancaria en USD o EUR.',l:[['Link de Wise',PAGO.wise]]}
 ]}
-$('#metodos').innerHTML=metodosHTML().map(m=>'<div class="metodo"><h3>'+esc(m.t)+'</h3><small>'+esc(m.s)+'</small>'+m.l.map(x=>linea(x[0],x[1])).join('')+'</div>').join('');
+$('#metodos').innerHTML=metodosHTML().map(m=>'<div class="metodo rev"><h3>'+esc(m.t)+'</h3><small>'+esc(m.s)+'</small>'+m.l.map(x=>linea(x[0],x[1])).join('')+'</div>').join('');
 
 function abrirCompra(id){const p=TODOS[id];if(!p)return;
  $('#cTitulo').textContent=p.nombre;
@@ -371,6 +459,11 @@ function rutaLegal(){const h=location.hash;document.querySelectorAll('dialog[ope
  if(h==='#terminos'){$('#dlgCompra').close();$('#dlgTerminos').showModal()}
  else if(h==='#privacidad'){$('#dlgCompra').close();$('#dlgPrivacidad').showModal()}}
 window.addEventListener('hashchange',rutaLegal);rutaLegal();
+
+// cabecera sólida al bajar y aparición de bloques
+const top_=$('#top');const alBajar=()=>top_.classList.toggle('solido',scrollY>innerHeight*0.7);addEventListener('scroll',alBajar,{passive:true});alBajar();
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('ok');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rev').forEach(el=>io.observe(el))}
+else document.querySelectorAll('.rev').forEach(el=>el.classList.add('ok'));
 </script>
 
 </body>
