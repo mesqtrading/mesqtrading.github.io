@@ -244,6 +244,13 @@ dialog::backdrop{background:#061a1ecc;backdrop-filter:blur(4px)}
 .legal h4{font:700 16px var(--f-txt);margin:8px 0 0}
 .legal p,.legal li{color:var(--suave)}
 .legal ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.cuenta{display:inline-flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 22px;border:1px solid #ffffff2a;border-radius:18px;background:#061A1Ecc;backdrop-filter:blur(6px);width:max-content;max-width:100%}
+.cuenta .et{font:500 11px var(--f-num);letter-spacing:.2em;text-transform:uppercase;color:var(--acento)}
+.cuenta .num{display:flex;gap:14px}
+.cuenta .num div{display:grid;justify-items:center;min-width:52px}
+.cuenta .num strong{font:400 clamp(32px,4.5vw,48px)/1 var(--f-num);color:var(--blanco)}
+.cuenta .num span{font:500 10px var(--f-num);letter-spacing:.18em;text-transform:uppercase;color:var(--sobre-suave)}
+.cuenta.abierta .num{display:none}
 </style>
 </head>
 <body>
@@ -261,6 +268,7 @@ dialog::backdrop{background:#061a1ecc;backdrop-filter:blur(4px)}
 <section class="hero lineas oscuro">
  <div class="foto" role="img" aria-label="Melisa frente al Tower Bridge, de espaldas, tomando una foto"></div>
  <div class="wrap">
+  <div class="cuenta" id="cuenta"><span class="et" id="cuenta-et">La tienda abre hoy a las 12:30 p. m.</span><div class="num"><div><strong id="c-h">00</strong><span>Horas</span></div><div><strong id="c-m">00</strong><span>Min</span></div><div><strong id="c-s">00</strong><span>Seg</span></div></div></div>
   <span class="eyebrow">Herramientas para operadores de futuros y CFD</span>
   <h1>Tu proceso de trading, <em>medido.</em></h1>
   <p class="lead">Plantillas de Google Sheets para llevar tu journal, tu backtesting y tus cuentas de fondeo. Y, si quieres, una sesión 1 a 1 para dejarlas funcionando con tus cuentas.</p>
@@ -464,6 +472,13 @@ window.addEventListener('hashchange',rutaLegal);rutaLegal();
 const top_=$('#top');const alBajar=()=>top_.classList.toggle('solido',scrollY>innerHeight*0.7);addEventListener('scroll',alBajar,{passive:true});alBajar();
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('ok');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rev').forEach(el=>io.observe(el))}
 else document.querySelectorAll('.rev').forEach(el=>el.classList.add('ok'));
+</script>
+<script>
+(function(){var meta=Date.parse('2026-12-10T12:30:00-05:00'),c=document.getElementById('cuenta');if(!c)return;
+function d(n){return String(n).padStart(2,'0')}
+function t(){var r=meta-Date.now();if(r<=0){c.classList.add('abierta');document.getElementById('cuenta-et').textContent='¡La tienda ya está abierta!';if(Date.now()-meta>864e5)c.style.display='none';return}
+var x=Math.floor(r/1e3);document.getElementById('c-h').textContent=d(Math.floor(x/3600));document.getElementById('c-m').textContent=d(Math.floor(x%3600/60));document.getElementById('c-s').textContent=d(x%60);setTimeout(t,1000)}
+t()})();
 </script>
 
 </body>
