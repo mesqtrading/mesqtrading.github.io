@@ -258,6 +258,15 @@ dialog::backdrop{background:#061a1ecc;backdrop-filter:blur(4px)}
 .cuenta .num strong{font:400 clamp(32px,4.5vw,48px)/1 var(--f-num);color:var(--blanco)}
 .cuenta .num span{font:500 10px var(--f-num);letter-spacing:.18em;text-transform:uppercase;color:var(--sobre-suave)}
 .cuenta.abierta .num{display:none}
+.empiezo .caminos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+@media (max-width:860px){.empiezo .caminos{grid-template-columns:1fr}}
+.camino{display:grid;gap:12px;align-content:start;padding:26px;border:1px solid var(--linea);border-radius:20px;background:var(--blanco);text-align:left;cursor:pointer;font:inherit;color:inherit;transition:transform .2s,border-color .2s}
+.camino:hover{transform:translateY(-3px);border-color:var(--acento)}
+.camino.dest{border-color:var(--acento);box-shadow:0 0 0 1px var(--acento)}
+.camino .si{font:500 11px var(--f-num);letter-spacing:.2em;text-transform:uppercase;color:var(--acento-txt)}
+.camino h3{font:400 clamp(26px,3vw,34px)/1.05 var(--f-tit);margin:0}
+.camino p{margin:0;color:var(--suave)}
+.camino .va{font-weight:500;color:var(--tinta)}
 </style>
 </head>
 <body>
@@ -294,6 +303,16 @@ dialog::backdrop{background:#061a1ecc;backdrop-filter:blur(4px)}
  <span>Journal de futuros</span><span>Journal de CFD</span><span>Backtesting</span><span>Fondeo: pass rate y ROI</span><span>Sesiones 1 a 1</span>
  <span>Journal de futuros</span><span>Journal de CFD</span><span>Backtesting</span><span>Fondeo: pass rate y ROI</span><span>Sesiones 1 a 1</span>
 </div></div>
+
+<section class="banda claro empiezo" id="empiezo"><div class="wrap">
+ <div class="cab"><span class="eyebrow">¿Por dónde empiezo?</span><h2>Escoge según <em>cómo operas hoy</em></h2></div>
+ <div class="caminos">
+  <button class="camino" type="button" data-compra="journal-fut"><span class="si">Si operas futuros</span><h3>Journal de futuros</h3><p>Anota cada operación y mira tu mes en R, tu calendario y tus emociones.</p><span class="va">Ver el journal →</span></button>
+  <button class="camino" type="button" data-compra="fondeo"><span class="si">Si tienes cuentas de fondeo</span><h3>Fondeo: pass rate y ROI</h3><p>Cuánto llevas invertido, cuánto has cobrado y tu pass rate real, contando las quemadas.</p><span class="va">Ver la de fondeo →</span></button>
+  <button class="camino dest" type="button" data-compra="p60"><span class="si">Si quieres todo listo</span><h3>Herramientas + Arranque</h3><p>Las 3 herramientas y una sesión de 30 minutos conmigo para dejarlas configuradas con tus cuentas.</p><span class="va">Ver el paquete →</span></button>
+ </div>
+ <p class="lead" style="margin-top:22px">¿Operas CFD? El <a href="#plantillas">Journal de CFD</a> cuenta la misma idea en varias cuentas una sola vez.</p>
+</div></section>
 
 <section class="banda claro lineas" id="plantillas"><div class="wrap">
  <div class="cab rev"><span class="eyebrow">Plantillas · Google Sheets</span><h2>Cuatro hojas, cada una con <em>un trabajo</em></h2><p class="lead">Recibes tu propia copia en tu cuenta de Google. Funcionan en el computador y en el celular, sin instalar nada. Cada una trae un video corto de cómo usarla. Las imágenes usan datos de ejemplo.</p></div>
@@ -487,6 +506,7 @@ function t(){var r=meta-Date.now();if(r<=0){c.classList.add('abierta');document.
 var x=Math.floor(r/1e3);document.getElementById('c-h').textContent=d(Math.floor(x/3600));document.getElementById('c-m').textContent=d(Math.floor(x%3600/60));document.getElementById('c-s').textContent=d(x%60);setTimeout(t,1000)}
 t()})();
 </script>
+<script>document.querySelectorAll('[data-compra]').forEach(b=>b.addEventListener('click',()=>abrirCompra(b.dataset.compra)));</script>
 
 </body>
 </html>
